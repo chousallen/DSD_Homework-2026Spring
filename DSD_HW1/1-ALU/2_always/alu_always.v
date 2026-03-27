@@ -30,7 +30,7 @@ module alu_always(
             4'b1001: {carry, out} = {1'b0, x[6:0], x[7]};
             4'b1010: {carry, out} = {1'b0, x[6:0], x[7]};
             4'b1011: {carry, out} = {1'b0, x[0], x[7:1]};
-            4'b1100: {carry, out} = {1'b0, ~(x==y)};
+            4'b1100: {carry, out} = {1'b0, (x==y)?8'd1:8'd0};
             default: {carry, out} = 0;
         endcase
     end
