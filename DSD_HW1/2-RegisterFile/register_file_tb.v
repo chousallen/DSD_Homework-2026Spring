@@ -94,36 +94,31 @@ module register_file_tb;
         //========================================
         $display("\n========== PERIOD 3: Read while writing ==========\n");
         $display("--- Write r0-r7 <- 0xF0, 0xF1, ..., 0xF7 ---");
-        $display("--- X reads r7, r0-r6 (shifted) [OLD data before write] ---");
-        $display("--- Y reads r0-r7 (sequential) [OLD data before write] ---\n");
+        $display("--- X reads r1-r7,r0 ---");
+        $display("--- Y reads r0-r7 ---\n");
         
-        // Cycle 0-7: Set up write and read signals, but DISPLAY before clock edge
+        // Initialize with shift pattern first
         for (i = 0; i <= 7; i = i + 1) begin
             WEN = 1'b1;
             RW = i[2:0];
             busW = {4'hF, i[3:0]};  // Pattern: 0xF0, 0xF1, 0xF2, ..., 0xF7
             written_data[i] = busW;
             
-            // RX reads: r7, r0, r1, r2, r3, r4, r5, r6 (shifted pattern)
-            if (i == 0)
-                RX = 3'h7;  // First cycle: read r7
+            // RX reads: r1, r2, r3, r4, r5, r6, r7, r0
+            if (i == 7)
+                RX = 3'h0;  // last cycle: read r0
             else begin
-                read_index = i - 1;
-                RX = read_index[2:0];  // Then read r0-r6 sequentially
+                read_index = i + 1;
+                RX = read_index[2:0];
             end
             
-            // RY reads: r0, r1, r2, r3, r4, r5, r6, r7 (sequential)
+            // RY reads: r0, r1, r2, r3, r4, r5, r6, r7
             RY = i[2:0];
-            
-            // Display what will be read (current register state BEFORE write)
-            $display("  Cycle %d (BEFORE write): busX (r%d) = 0x%02h | busY (r%d) = 0x%02h | Will write r%d <- 0x%02h",
-                     i, (i==0 ? 7 : i-1), busX, i, busY, i, busW);
             
             #`CYCLE;
             
-            // Display what is read AFTER write (should be new values written now)
-            $display("           (AFTER write):  busX (r%d) = 0x%02h | busY (r%d) = 0x%02h",
-                     i, busX, i, busY);
+            $display("  Cycle %d: RX=r%d (0x%02h) | RY=r%d (0x%02h) | Writing r%d <- 0x%02h",
+                     i, (i==7 ? 0 : i+1), busX, i, busY, i, busW);
         end
         
         WEN = 1'b0;

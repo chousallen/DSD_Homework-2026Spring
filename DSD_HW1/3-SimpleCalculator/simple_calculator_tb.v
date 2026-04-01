@@ -30,7 +30,7 @@ module simple_calculator_tb;
     // waveform dump
     initial begin
        $fsdbDumpfile("simple_calc.fsdb");
-       $fsdbDumpvars;
+       $fsdbDumpvars(0);  // 0 = dump all levels
     end
     
     // clock generation
