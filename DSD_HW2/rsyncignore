@@ -1,0 +1,36 @@
+# Compilation and build artifacts
+*.o
+*.so
+*.a
+*.so.daidir
+
+# VCS simulation directories and files
+csrc/
+simv.daidir/
+simv
+ucli.key
+
+# Log files
+*.log
+novas_dump.log
+
+# Database and cache files
+*.sdb
+*.db
+*.dat
+*.json
+*.txt.gz
+cgincr.sdb
+cginfo.json
+cgname.json
+
+# Waveform database files
+*.fsdb
+*.vcd
+
+# Synthesis and implementation outputs
+*.mr
+*.pvl
+*.syn
+default.svf
+command.log
