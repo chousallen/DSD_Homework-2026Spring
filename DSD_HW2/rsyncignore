@@ -34,3 +34,5 @@ cgname.json
 *.syn
 default.svf
 command.log
+
+sim_output/
